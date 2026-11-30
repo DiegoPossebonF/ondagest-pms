@@ -1,6 +1,6 @@
 'use server'
 
-import dayjs from '@/lib/dayjs'
+import { startOfDay } from '@/lib/dayjs'
 import { activeBookingStatuses } from '@/lib/db/scopes'
 import { type BookingSchema, bookingSchema } from '@/schemas/booking-schema'
 import { BookingStatus, PricingMode } from '@prisma/client'
@@ -90,8 +90,8 @@ export async function updateBooking(id: number, data: BookingSchema) {
       return { error: 'Tarifa não encontrada.' }
     }
 
-    const from = dayjs(period.from).startOf('day').toDate()
-    const to = dayjs(period.to).startOf('day').toDate()
+    const from = startOfDay(period.from)
+    const to = startOfDay(period.to)
 
     // Verificar se a unit já contem reserva para o perido informado, ignorando a reserva atual
     const existingBooking = await db.booking.findFirst({

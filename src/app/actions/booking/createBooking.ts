@@ -1,4 +1,5 @@
 'use server'
+import { startOfDay } from '@/lib/dayjs'
 import globalDb from '@/lib/db'
 import { activeBookingStatuses } from '@/lib/db/scopes'
 import { type BookingSchema, bookingSchema } from '@/schemas/booking-schema'
@@ -73,8 +74,8 @@ export async function createBooking(data: BookingSchema) {
       where: {
         unitId,
         AND: [
-          { startDate: { lt: period.to } },
-          { endDate: { gt: period.from } },
+          { startDate: { lt: startOfDay(period.to) } },
+          { endDate: { gt: startOfDay(period.from) } },
         ],
         ...activeBookingStatuses,
       },

@@ -5,7 +5,7 @@ import {
   dashboardBookingStatuses,
 } from '@/lib/db/scopes'
 
-import dayjs from '@/lib/dayjs'
+import dayjs, { startOfDay } from '@/lib/dayjs'
 import { applyBookingStatusUpdates } from '../booking/updateBookingStatusIfNeeded'
 import dbWithTenant from '../utils/dbWithTenant'
 
@@ -129,8 +129,8 @@ export async function freeUnitsPerPeriod(
               id: ignoreBookingId ? { not: ignoreBookingId } : undefined,
               AND: [
                 {
-                  startDate: { lt: period.to }, // começa antes do fim do período
-                  endDate: { gt: period.from }, // termina depois do início do período
+                  startDate: { lt: startOfDay(period.to) }, // começa antes do fim do período
+                  endDate: { gt: startOfDay(period.from) }, // termina depois do início do período
                 },
               ],
             },
