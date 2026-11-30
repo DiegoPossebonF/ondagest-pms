@@ -11,6 +11,8 @@
  * - `img-src` permite imagens do Supabase (logos/avatars) e `blob:`/`data:`
  *   (preview de upload).
  * - `connect-src` permite os beacons do Vercel Speed Insights.
+ * - `'wasm-unsafe-eval'` é necessário para o `@react-pdf/renderer`, que usa
+ *   WebAssembly (Yoga) ao gerar o PDF no navegador (voucher/recibo).
  * - Em desenvolvimento, `'unsafe-eval'` é liberado para o React Refresh.
  * - Sem `upgrade-insecure-requests` para não quebrar testes locais em HTTP.
  */
@@ -20,6 +22,7 @@ export function buildCsp(nonce: string, isDev: boolean): string {
     `'nonce-${nonce}'`,
     "'strict-dynamic'",
     'https://va.vercel-scripts.com',
+    "'wasm-unsafe-eval'",
     ...(isDev ? ["'unsafe-eval'"] : []),
   ].join(' ')
 
