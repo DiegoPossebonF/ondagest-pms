@@ -8,11 +8,16 @@
  * Notas:
  * - `style-src 'unsafe-inline'` é necessário porque Radix, sonner e recharts
  *   aplicam estilos inline via atributos `style` (nonce não cobre atributos).
- * - `img-src` permite imagens do Supabase (logos/avatars) e `blob:`/`data:`
+ * - `img-src` permite imagens do Supabase (logos/avatars), do Google
+ *   (avatar `lh3.googleusercontent.com` do login OAuth) e `blob:`/`data:`
  *   (preview de upload).
  * - `connect-src` permite os beacons do Vercel Speed Insights.
  * - `'wasm-unsafe-eval'` é necessário para o `@react-pdf/renderer`, que usa
  *   WebAssembly (Yoga) ao gerar o PDF no navegador (voucher/recibo).
+ * - `frame-src 'self' blob:` é necessário para o `PDFViewer`, que renderiza o
+ *   PDF num iframe com `src` `blob:`.
+ * - `https://vercel.live` (frame/font) permite o toolbar de preview da Vercel
+ *   (apenas ambiente Preview; inócuo em produção).
  * - Em desenvolvimento, `'unsafe-eval'` é liberado para o React Refresh.
  * - Sem `upgrade-insecure-requests` para não quebrar testes locais em HTTP.
  */
@@ -30,13 +35,14 @@ export function buildCsp(nonce: string, isDev: boolean): string {
     "default-src 'self'",
     `script-src ${scriptSrc}`,
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' blob: data: https://*.supabase.co",
-    "font-src 'self' data:",
+    "img-src 'self' blob: data: https://*.supabase.co https://*.googleusercontent.com",
+    "font-src 'self' data: https://vercel.live",
     "connect-src 'self' https://va.vercel-scripts.com https://vitals.vercel-insights.com https://*.vercel-insights.com",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
     "frame-ancestors 'self'",
+    "frame-src 'self' blob: https://vercel.live",
     "worker-src 'self' blob:",
   ].join('; ')
 }
