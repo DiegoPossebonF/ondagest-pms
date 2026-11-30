@@ -16,8 +16,9 @@
  *   WebAssembly (Yoga) ao gerar o PDF no navegador (voucher/recibo).
  * - `frame-src 'self' blob:` é necessário para o `PDFViewer`, que renderiza o
  *   PDF num iframe com `src` `blob:`.
- * - `https://vercel.live` (frame/font) permite o toolbar de preview da Vercel
- *   (apenas ambiente Preview; inócuo em produção).
+ * - `https://vercel.live` (frame) e `use.typekit.net`/`p.typekit.net` (fontes
+ *   Adobe Typekit) permitem o toolbar de preview da Vercel (apenas ambiente
+ *   Preview; inócuo em produção).
  * - Em desenvolvimento, `'unsafe-eval'` é liberado para o React Refresh.
  * - Sem `upgrade-insecure-requests` para não quebrar testes locais em HTTP.
  */
@@ -36,7 +37,7 @@ export function buildCsp(nonce: string, isDev: boolean): string {
     `script-src ${scriptSrc}`,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' blob: data: https://*.supabase.co https://*.googleusercontent.com",
-    "font-src 'self' data: https://vercel.live",
+    "font-src 'self' data: https://vercel.live https://use.typekit.net https://p.typekit.net",
     "connect-src 'self' https://va.vercel-scripts.com https://vitals.vercel-insights.com https://*.vercel-insights.com",
     "object-src 'none'",
     "base-uri 'self'",
