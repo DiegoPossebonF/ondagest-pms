@@ -4,6 +4,11 @@ import './globals.css'
 import { Toaster } from '@/components/ui/sonner'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 
+// CSP com nonce exige renderização dinâmica: sem isso, as páginas estáticas
+// (signin, signup, pricing, etc.) seriam servidas com scripts sem nonce e o
+// navegador os bloquearia.
+export const dynamic = 'force-dynamic'
+
 export const metadata: Metadata = {
   openGraph: {
     title: 'Ondagest PMS',
