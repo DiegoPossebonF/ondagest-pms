@@ -9,6 +9,10 @@ e este projeto adota [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Adicionado
+- Número de reserva sequencial por organização (`Booking.number` + contador
+  `Organization.bookingSequence`), exibido em listas, detalhe, voucher e recibo.
+
 ### Segurança
 - Removidos endpoints públicos vulneráveis `verify-user` e `verify-credentials`.
 - Role check (`ADMIN`/`OWNER`) nas server actions de usuário e no upload de logo.
@@ -17,6 +21,9 @@ e este projeto adota [Semantic Versioning](https://semver.org/).
 - Rate limiting (Upstash) por IP em login/signup/forgot/reset-password.
 - Security headers (nosniff, X-Frame-Options, Referrer-Policy, HSTS).
 - **CSP com nonce** por requisição (`strict-dynamic`).
+- Refinamento do CSP para o PDF no navegador (`@react-pdf/renderer`):
+  `wasm-unsafe-eval`, `connect-src data:`/Supabase, `frame-src blob:`, avatar
+  Google e fontes do toolbar de preview.
 - Re-sincronização do role no JWT a cada ~5 min.
 
 ### Multi-tenancy
