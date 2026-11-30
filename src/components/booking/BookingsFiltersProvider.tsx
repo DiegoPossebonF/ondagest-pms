@@ -2,7 +2,7 @@
 
 import { getBookings } from '@/app/actions/booking/actions'
 import { useIsMobile } from '@/hooks/use-mobile'
-import type { BookingAllIncludes } from '@/types/booking'
+import type { BookingListItem } from '@/types/booking'
 import type { BookingStatus, PaymentStatus } from '@prisma/client'
 import { ArrowDown, ArrowUp } from 'lucide-react'
 import {
@@ -39,7 +39,7 @@ export type Filters = {
 }
 
 type BookingFilters = {
-  bookings: BookingAllIncludes[]
+  bookings: BookingListItem[]
   error: string | null
   filters: Filters
   page: number
@@ -70,7 +70,7 @@ type BookingFilters = {
 // Dados iniciais fornecidos via SSR (layout de /bookings) para evitar o
 // round trip + cold start da server action no primeiro carregamento.
 export type BookingsInitialData = {
-  bookings: BookingAllIncludes[]
+  bookings: BookingListItem[]
   totalPages: number
 } | null
 
@@ -87,7 +87,7 @@ export function BookingsFiltersProvider({
 }) {
   const isMobile = useIsMobile()
   const [isPending, startTransition] = useTransition()
-  const [bookings, setBookings] = useState<BookingAllIncludes[]>(
+  const [bookings, setBookings] = useState<BookingListItem[]>(
     initialData?.bookings ?? []
   )
   const [sortDirection, setSortDirection] = useState<SortDirection>('asc')

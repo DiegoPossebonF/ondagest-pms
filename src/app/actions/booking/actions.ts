@@ -2,7 +2,7 @@
 import type { SortKey } from '@/components/booking/BookingsFiltersProvider'
 import db from '@/lib/db'
 import { activeBookingStatuses } from '@/lib/db/scopes'
-import type { BookingAllIncludes } from '@/types/booking'
+import type { BookingAllIncludes, BookingListItem } from '@/types/booking'
 import type { BookingStatus, PaymentStatus, Prisma } from '@prisma/client'
 import dbWithTenant from '../utils/dbWithTenant'
 import { applyBookingStatusUpdates } from './updateBookingStatusIfNeeded'
@@ -77,17 +77,17 @@ export async function getBookings({
         orderBy,
         skip: (page - 1) * perPage,
         take: perPage,
-        include: {
-          guest: true,
-          unit: {
-            include: {
-              type: { include: { rates: { include: { type: true } } } },
-            },
-          },
-          payments: true,
-          services: true,
-          discounts: true,
-          rate: { include: { type: true } },
+        select: {
+          id: true,
+          number: true,
+          startDate: true,
+          endDate: true,
+          numberOfPeople: true,
+          status: true,
+          paymentStatus: true,
+          totalAmount: true,
+          guest: { select: { name: true } },
+          unit: { select: { name: true } },
         },
       }),
       db.booking.count({ where }),
