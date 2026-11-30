@@ -1,6 +1,7 @@
 import { getBookingById } from '@/app/actions/booking/actions'
 import { BookingDetails } from '@/components/booking/BookingDetails'
 import BookingForm from '@/components/booking/BookingForm'
+import { notFound } from 'next/navigation'
 
 export default async function BookingId({
   params,
@@ -10,6 +11,10 @@ export default async function BookingId({
   const { id } = await params
 
   const res = await getBookingById(Number(id))
+
+  if (res.notFound) {
+    notFound()
+  }
 
   if (res.error || !res.data) {
     throw new Error(res.error)

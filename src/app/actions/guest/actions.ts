@@ -165,12 +165,14 @@ export async function getGuestById(id: string) {
       return {
         data: null,
         error: 'Hóspede nao encontrado!',
+        notFound: true,
       }
     }
 
     return {
       data: guest,
       error: null,
+      notFound: false,
     }
   } catch (error) {
     console.error('Erro ao buscar hóspede por ID!', error)
@@ -178,6 +180,7 @@ export async function getGuestById(id: string) {
       data: null,
       error:
         'Erro ao buscar hóspede por ID - tente novamente mais tarde ou contate o suporte!',
+      notFound: false,
     }
   }
 }

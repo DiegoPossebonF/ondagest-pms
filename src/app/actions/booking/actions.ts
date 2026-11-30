@@ -196,16 +196,18 @@ export async function getBookingById(id: number) {
       return {
         data: null,
         error: 'A reserva que você procura não existe ou foi removida.',
+        notFound: true,
       }
     }
 
-    return { data: booking }
+    return { data: booking, error: null, notFound: false }
   } catch (error) {
     console.error('Erro ao buscar reserva por ID', error)
     return {
       error:
         'Erro ao buscar reserva por ID. Por favor, tente novamente mais tarde ou contate o suporte.',
       data: null,
+      notFound: false,
     }
   }
 }

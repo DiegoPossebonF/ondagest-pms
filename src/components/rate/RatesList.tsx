@@ -67,6 +67,7 @@ export function RatesList() {
               </SheetDescription>
             </SheetHeader>
             <RateForm
+              key={selectedRate?.id ?? 'new'}
               selectedRate={selectedRate}
               setOpenNewRate={setOpenNewRate}
               setSelectedRate={setSelectedRate}
@@ -176,6 +177,7 @@ export function RatesList() {
             </SheetDescription>
           </SheetHeader>
           <RateForm
+            key={selectedRate?.id ?? 'new'}
             selectedRate={selectedRate}
             setOpenNewRate={setOpenNewRate}
             setSelectedRate={setSelectedRate}

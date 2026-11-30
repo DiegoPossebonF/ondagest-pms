@@ -1,5 +1,6 @@
 import { getGuestById } from '@/app/actions/guest/actions'
 import GuestForm from '@/components/guest/GuestForm'
+import { notFound } from 'next/navigation'
 
 export default async function GuestId({
   params,
@@ -9,6 +10,10 @@ export default async function GuestId({
   const { id } = await params
 
   const res = await getGuestById(id)
+
+  if (res.notFound) {
+    notFound()
+  }
 
   if (res.error || !res.data) {
     throw new Error(res.error)
