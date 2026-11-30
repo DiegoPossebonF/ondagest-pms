@@ -11,8 +11,9 @@
  * - `img-src` permite imagens do Supabase (logos/avatars), do Google
  *   (avatar `lh3.googleusercontent.com` do login OAuth) e `blob:`/`data:`
  *   (preview de upload).
- * - `connect-src` permite os beacons do Vercel Speed Insights e o `fetch` das
- *   imagens do Supabase (logo no PDF do voucher/recibo via `@react-pdf`).
+ * - `connect-src` permite os beacons do Vercel Speed Insights, o `fetch` das
+ *   imagens do Supabase (logo no PDF) e `data:` (módulo WASM do Yoga, carregado
+ *   como data URL pelo `@react-pdf/renderer`).
  * - `'wasm-unsafe-eval'` é necessário para o `@react-pdf/renderer`, que usa
  *   WebAssembly (Yoga) ao gerar o PDF no navegador (voucher/recibo).
  * - `frame-src 'self' blob:` é necessário para o `PDFViewer`, que renderiza o
@@ -39,7 +40,7 @@ export function buildCsp(nonce: string, isDev: boolean): string {
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' blob: data: https://*.supabase.co https://*.googleusercontent.com",
     "font-src 'self' data: https://vercel.live https://use.typekit.net https://p.typekit.net",
-    "connect-src 'self' https://va.vercel-scripts.com https://vitals.vercel-insights.com https://*.vercel-insights.com https://*.supabase.co",
+    "connect-src 'self' data: https://va.vercel-scripts.com https://vitals.vercel-insights.com https://*.vercel-insights.com https://*.supabase.co",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
