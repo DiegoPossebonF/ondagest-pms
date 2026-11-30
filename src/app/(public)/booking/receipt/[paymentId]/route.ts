@@ -40,7 +40,7 @@ export async function GET(
       status: 200,
       headers: {
         'Content-Type': 'application/pdf',
-        'Content-Disposition': `inline; filename="receipt-${padNumber(payment.bookingId)}-${paymentId}.pdf"`,
+        'Content-Disposition': `inline; filename="receipt-${padNumber(payment.booking.number)}-${paymentId}.pdf"`,
         'Cache-Control': 'no-store',
       },
     })

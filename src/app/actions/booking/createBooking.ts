@@ -1,4 +1,6 @@
 'use server'
+import { auth } from '@/lib/auth'
+import globalDb from '@/lib/db'
 import { activeBookingStatuses } from '@/lib/db/scopes'
 import { type BookingSchema, bookingSchema } from '@/schemas/booking-schema'
 import { BookingStatus, PricingMode } from '@prisma/client'
@@ -11,6 +13,12 @@ export async function createBooking(data: BookingSchema) {
   if (!dbData) throw new Error('Banco de dados não disponível')
 
   const db = dbData
+
+  const session = await auth()
+  const organizationId = session?.user?.organizationId
+  if (!organizationId) {
+    return { error: 'Usuário sem organização.' }
+  }
 
   try {
     const parsed = bookingSchema.safeParse(data)
@@ -81,6 +89,15 @@ export async function createBooking(data: BookingSchema) {
       }
     }
 
+    // Próximo número sequencial da organização (incremento atômico).
+    // `Organization` não possui `organizationId`, por isso usamos o client
+    // global com escopo explícito (ver PROJECT.md §18).
+    const counter = await globalDb.organization.update({
+      where: { id: organizationId },
+      data: { bookingSequence: { increment: 1 } },
+      select: { bookingSequence: true },
+    })
+
     await db.booking.create({
       data: {
         guestId: guestId,
@@ -94,6 +111,7 @@ export async function createBooking(data: BookingSchema) {
         status: BookingStatus[status as keyof typeof BookingStatus],
         paymentStatus: 'PENDING',
         pricingMode: PricingMode[pricingMode as keyof typeof PricingMode],
+        number: counter.bookingSequence,
       },
     })
 

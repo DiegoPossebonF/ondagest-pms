@@ -56,6 +56,7 @@ export async function getPaymentsList({
         booking: {
           select: {
             id: true,
+            number: true,
             guest: { select: { name: true } },
             unit: { select: { name: true, type: { select: { name: true } } } },
           },
@@ -87,6 +88,7 @@ export async function getPaymentsList({
       PAYMENT_TYPE_LABELS[p.paymentType as keyof typeof PAYMENT_TYPE_LABELS] ??
       'Outro',
     bookingId: p.booking?.id ?? null,
+    bookingNumber: p.booking?.number ?? null,
   }))
 
   return {

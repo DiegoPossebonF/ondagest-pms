@@ -37,7 +37,7 @@ export async function getBookings({
   const db = dbData
   try {
     const where: Prisma.BookingWhereInput = {
-      id: {
+      number: {
         equals: filters.id ? Number(filters.id) : undefined,
       },
       guest: {

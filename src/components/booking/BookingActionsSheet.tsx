@@ -162,7 +162,7 @@ export function BookingActionsSheet({
         <Card className="p-4 text-sm">
           <div className="flex flex-row gap-2">
             <p className="font-semibold">Nº da reserva:</p>
-            <p>{padNumber(booking.id, 5)}</p>
+            <p>{padNumber(booking.number, 5)}</p>
           </div>
           <div className="flex flex-row gap-2">
             <p className="font-semibold">Acomodação:</p>

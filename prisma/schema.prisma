@@ -95,6 +95,8 @@ model Organization {
 
   isSetupCompleted     Boolean  @default(false)
 
+  bookingSequence     Int      @default(0)
+
   users     User[]
   guests    Guest[]
   unitTypes UnitType[]
@@ -165,6 +167,7 @@ model Unit {
 model Booking {
   id             Int            @id @default(autoincrement())
   publicId       String         @unique @default(dbgenerated("gen_random_uuid()")) // Para PostgreSQL
+  number         Int
   guest          Guest          @relation(fields: [guestId], references: [id])
   guestId        String
   unit           Unit           @relation(fields: [unitId], references: [id])
@@ -188,6 +191,8 @@ model Booking {
 
   createdAt      DateTime       @default(now())
   updatedAt      DateTime       @updatedAt
+
+  @@unique([organizationId, number])
 }
 
 enum PricingMode {

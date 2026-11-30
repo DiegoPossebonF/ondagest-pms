@@ -111,7 +111,7 @@ const VoucherDocument: React.FC<VoucherDocumentProps> = ({
             <View>
               <Text style={styles.title}>Voucher de Reserva</Text>
               <Text style={styles.small}>
-                Reserva #{padStart(booking.id.toString(), 5, '0')}
+                Reserva #{padStart(booking.number.toString(), 5, '0')}
               </Text>
             </View>
           </View>

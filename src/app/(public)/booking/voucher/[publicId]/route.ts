@@ -32,7 +32,7 @@ export async function GET(
       status: 200,
       headers: {
         'Content-Type': 'application/pdf',
-        'Content-Disposition': `inline; filename="voucher-${padNumber(booking.id)}-${publicId}.pdf"`,
+        'Content-Disposition': `inline; filename="voucher-${padNumber(booking.number)}-${publicId}.pdf"`,
         'Cache-Control': 'no-store',
       },
     })

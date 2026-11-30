@@ -37,7 +37,7 @@ export function BookingsListMobile() {
             <TableHead className="flex flex-row items-center justify-between h-12 p-2">
               <div className="flex flex-row gap-2">
                 <div className="min-w-12 flex flex-row justify-center">
-                  <SortHeader label="Nº" column="id" />
+                  <SortHeader label="Nº" column="number" />
                 </div>
                 <div className="min-w-14 flex flex-row justify-center">
                   <SortHeader label="UH" column="unit" />
@@ -61,7 +61,7 @@ export function BookingsListMobile() {
                 <TableCell className="p-0">
                   <Accordion type="single" collapsible>
                     <AccordionItem
-                      value={padNumber(booking.id, 5)}
+                      value={padNumber(booking.number, 5)}
                       className="border-0 text-muted-foreground"
                     >
                       <AccordionTrigger className="no-underline hover:no-underline bg-sidebar dark:bg-background p-3 pr-2">
@@ -69,7 +69,7 @@ export function BookingsListMobile() {
                           <div className="flex flex-row gap-2">
                             <div className="min-w-12 flex flex-row justify-center">
                               <span className="font-semibold">
-                                {padNumber(booking.id, 5) || 'N/A'}
+                                {padNumber(booking.number, 5) || 'N/A'}
                               </span>
                             </div>
                             <div className="min-w-14 flex flex-row justify-center">

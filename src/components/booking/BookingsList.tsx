@@ -57,7 +57,7 @@ export function BookingsList() {
           <TableHeader className="bg-sidebar text-left h-12 p-2">
             <TableRow>
               <TableHead className="px-2 py-1">
-                <SortHeader label="Nº" column="id" />
+                <SortHeader label="Nº" column="number" />
               </TableHead>
               <TableHead className="px-2 py-1">
                 <SortHeader label="Hóspede" column="guest" />
@@ -101,7 +101,7 @@ export function BookingsList() {
                   }}
                 >
                   <TableCell className="px-4 py-2 whitespace-nowrap">
-                    {padNumber(booking.id, 5)}
+                    {padNumber(booking.number, 5)}
                   </TableCell>
                   <TableCell className="px-4 py-2 whitespace-nowrap">
                     {booking.guest.name}

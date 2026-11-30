@@ -16,7 +16,7 @@ import {
 import { Button } from '../ui/button'
 
 export type SortKey =
-  | 'id'
+  | 'number'
   | 'guest'
   | 'unit'
   | 'startDate'

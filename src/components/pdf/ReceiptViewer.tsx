@@ -60,10 +60,10 @@ export default function ReceiptViewer({
       <DialogContent className={`flex flex-col ${isMobile ? '' : 'h-[90vh]'}`}>
         <DialogHeader>
           <DialogTitle>
-            Recibo da Reserva #{padStart(booking.id.toString(), 5, '0')}
+            Recibo da Reserva #{padStart(booking.number.toString(), 5, '0')}
           </DialogTitle>
           <DialogDescription className="sr-only">
-            Recibo da Reserva {booking.id}
+            Recibo da Reserva {booking.number}
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-4 h-full">
@@ -106,7 +106,7 @@ export default function ReceiptViewer({
                   organization={organization}
                 />
               }
-              fileName={`recibo-pagamento-reserva-nr-${padStart(booking.id.toString(), 5, '0')}.pdf`}
+              fileName={`recibo-pagamento-reserva-nr-${padStart(booking.number.toString(), 5, '0')}.pdf`}
               className="w-full text-xs"
             >
               {({ loading }) =>

@@ -97,7 +97,7 @@ export function BookingDetails({ booking }: BookingDetailsProps) {
       <Card className="flex flex-col w-full h-full bg-sidebar dark:bg-muted">
         <CardHeader className="space-y-2 pb-2">
           <CardTitle className="flex flex-row items-center">
-            Detalhes da Reserva #{booking?.id && padNumber(booking?.id)}
+            Detalhes da Reserva #{booking?.number && padNumber(booking?.number)}
           </CardTitle>
           <div className="flex gap-2 flex-wrap">
             <Badge
@@ -123,7 +123,7 @@ export function BookingDetails({ booking }: BookingDetailsProps) {
     <Card className="flex flex-col w-full h-full bg-sidebar dark:bg-muted">
       <CardHeader className="space-y-2">
         <CardTitle className="flex flex-row items-center">
-          Detalhes da Reserva #{booking?.id && padNumber(booking?.id)}
+          Detalhes da Reserva #{booking?.number && padNumber(booking?.number)}
         </CardTitle>
       </CardHeader>
 

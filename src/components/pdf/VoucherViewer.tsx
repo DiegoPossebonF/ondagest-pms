@@ -58,10 +58,10 @@ export default function VoucherViewer({
       <DialogContent className={`flex flex-col ${isMobile ? '' : 'h-[90vh]'}`}>
         <DialogHeader>
           <DialogTitle>
-            Voucher da Reserva #{padStart(booking.id.toString(), 5, '0')}
+            Voucher da Reserva #{padStart(booking.number.toString(), 5, '0')}
           </DialogTitle>
           <DialogDescription className="sr-only">
-            Voucher da Reserva {booking.id}
+            Voucher da Reserva {booking.number}
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-4 h-full">
@@ -102,7 +102,7 @@ export default function VoucherViewer({
                   organization={organization}
                 />
               }
-              fileName={`voucher-reserva-nr-${padStart(booking.id.toString(), 5, '0')}.pdf`}
+              fileName={`voucher-reserva-nr-${padStart(booking.number.toString(), 5, '0')}.pdf`}
               className="w-full text-xs"
             >
               {({ loading }) =>

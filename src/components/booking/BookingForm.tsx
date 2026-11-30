@@ -275,7 +275,7 @@ export default function BookingForm({ bookingData }: BookingFormProps) {
     <Card className="flex flex-col w-full h-full bg-sidebar dark:bg-muted">
       <CardHeader className="space-y-2 shrink-0">
         <CardTitle>
-          Formulário da Reserva #{booking?.id && padNumber(booking?.id)}
+          Formulário da Reserva #{booking?.number && padNumber(booking?.number)}
         </CardTitle>
       </CardHeader>
       <Separator />

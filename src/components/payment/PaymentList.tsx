@@ -36,6 +36,7 @@ type Payment = {
   amount: number
   method: string
   bookingId: number | null
+  bookingNumber: number | null
 }
 
 export function PaymentList({ from, to }: PaymentListProps) {
@@ -171,7 +172,7 @@ export function PaymentList({ from, to }: PaymentListProps) {
                   <TableRow key={p.id}>
                     <TableCell>
                       <Link href={`/bookings/${p.bookingId}`}>
-                        #{p.bookingId ? padNumber(p.bookingId) : '-'}
+                        #{p.bookingNumber ? padNumber(p.bookingNumber) : '-'}
                       </Link>
                     </TableCell>
                     <TableCell>{p.date}</TableCell>

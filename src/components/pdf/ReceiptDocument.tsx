@@ -109,7 +109,7 @@ const ReceiptDocument: React.FC<ReceiptDocumentProps> = ({
             <View>
               <Text style={styles.title}>Recibo de Pagamento</Text>
               <Text>
-                Reserva #{padStart(booking.id.toString(), 5, '0')} | Pagamento #
+                Reserva #{padStart(booking.number.toString(), 5, '0')} | Pagamento #
                 {payment.id}
               </Text>
             </View>
@@ -151,7 +151,7 @@ const ReceiptDocument: React.FC<ReceiptDocumentProps> = ({
             <Text>Data: {dayjs(payment.paidAt).format('DD/MM/YYYY')}</Text>
             <Text>Forma: {PAYMENT_TYPE_LABELS[payment.paymentType]}</Text>
             <Text>
-              Referente à reserva #{padStart(booking.id.toString(), 5, '0')}
+              Referente à reserva #{padStart(booking.number.toString(), 5, '0')}
             </Text>
           </View>
 
