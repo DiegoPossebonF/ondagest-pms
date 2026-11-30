@@ -61,6 +61,7 @@ model User {
   organizationId String? // opcional no primeiro acesso
   organization   Organization? @relation(fields: [organizationId], references: [id], onDelete: Cascade)
 
+  @@index([organizationId])
   @@map("users")
 }
 
@@ -129,6 +130,7 @@ model Guest {
 
   @@unique([cpf, organizationId])
   @@unique([email, organizationId])
+  @@index([organizationId])
 }
 
 
@@ -147,6 +149,7 @@ model UnitType {
   updatedAt      DateTime    @updatedAt
 
   @@unique([name, organizationId])
+  @@index([organizationId])
 }
 
 model Unit {
@@ -162,6 +165,7 @@ model Unit {
   createdAt  DateTime    @default(now())
   updatedAt  DateTime    @updatedAt
   @@unique([name, organizationId])
+  @@index([organizationId])
 }
 
 model Booking {
@@ -193,6 +197,9 @@ model Booking {
   updatedAt      DateTime       @updatedAt
 
   @@unique([organizationId, number])
+  @@index([guestId])
+  @@index([unitId])
+  @@index([rateId])
 }
 
 enum PricingMode {
@@ -217,6 +224,8 @@ model Rate {
   updatedAt      DateTime   @updatedAt
 
   @@unique([name, numberOfPeople, typeId, organizationId])
+  @@index([organizationId])
+  @@index([typeId])
 }
 
 model Service {
@@ -230,6 +239,9 @@ model Service {
   organization   Organization? @relation(fields: [organizationId], references: [id], onDelete: Cascade)
 
   createdAt  DateTime @default(now())
+
+  @@index([organizationId])
+  @@index([bookingId])
 }
 
 model Discount {
@@ -243,6 +255,9 @@ model Discount {
   organization   Organization? @relation(fields: [organizationId], references: [id], onDelete: Cascade)
 
   createdAt  DateTime @default(now())
+
+  @@index([organizationId])
+  @@index([bookingId])
 }
 
 model Payment {
@@ -258,6 +273,10 @@ model Payment {
 
   createdAt    DateTime    @default(now())
   updatedAt    DateTime    @updatedAt
+
+  @@index([organizationId])
+  @@index([bookingId])
+  @@index([paidAt])
 }
 
 enum Role {
