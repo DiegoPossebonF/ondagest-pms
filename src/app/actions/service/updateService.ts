@@ -21,10 +21,12 @@ export async function updateService(serviceId: string, data: ServiceSchema) {
     }
   }
 
-  const { name, amount, bookingId } = parsed.data
+  const { name, amount } = parsed.data
 
   try {
-    await db.service.update({
+    // O vínculo real da reserva vem do registro atualizado (fonte de verdade),
+    // não do `bookingId` enviado pelo cliente.
+    const updatedService = await db.service.update({
       where: { id: serviceId },
       data: {
         name,
@@ -32,9 +34,9 @@ export async function updateService(serviceId: string, data: ServiceSchema) {
       },
     })
 
-    await updateBookingPaymentStatus(Number(bookingId))
+    await updateBookingPaymentStatus(updatedService.bookingId)
 
-    revalidatePath(`/bookings/${bookingId}`)
+    revalidatePath(`/bookings/${updatedService.bookingId}`)
     return {
       success: 'Serviço atualizado com sucesso!',
     }

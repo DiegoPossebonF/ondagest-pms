@@ -22,10 +22,12 @@ export async function updatePayment(paymentId: string, data: PaymentSchema) {
     }
   }
 
-  const { paymentType, amount, paidAt, bookingId } = parsed.data
+  const { paymentType, amount, paidAt } = parsed.data
 
   try {
-    await db.payment.update({
+    // O vínculo real da reserva vem do registro atualizado (fonte de verdade),
+    // não do `bookingId` enviado pelo cliente.
+    const updatedPayment = await db.payment.update({
       where: { id: paymentId },
       data: {
         paymentType: paymentType as PaymentType,
@@ -34,9 +36,9 @@ export async function updatePayment(paymentId: string, data: PaymentSchema) {
       },
     })
 
-    await updateBookingPaymentStatus(Number(bookingId))
+    await updateBookingPaymentStatus(updatedPayment.bookingId)
 
-    revalidatePath(`/bookings/${paymentId}`)
+    revalidatePath(`/bookings/${updatedPayment.bookingId}`)
     return {
       success: 'Pagamento atualizado com sucesso!',
     }

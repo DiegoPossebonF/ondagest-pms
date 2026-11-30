@@ -20,7 +20,9 @@ function createLimiter(requests: number, window: Duration): Ratelimit | null {
   return new Ratelimit({
     redis,
     limiter: Ratelimit.slidingWindow(requests, window),
-    prefix: 'ondagest:ratelimit',
+    // Isola os contadores por ambiente para que Preview, Production e local
+    // não compartilhem o mesmo limite no mesmo Redis.
+    prefix: `ondagest:${process.env.VERCEL_ENV ?? 'local'}:ratelimit`,
   })
 }
 

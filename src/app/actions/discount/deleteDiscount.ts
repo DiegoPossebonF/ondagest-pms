@@ -2,6 +2,7 @@
 
 import { updateBookingPaymentStatus } from '../booking/updateBookingPaymentStatus'
 import dbWithTenant from '../utils/dbWithTenant'
+import { revalidatePath } from 'next/cache'
 
 export async function deleteDiscount(discountId: string) {
   const { db: dbData, error } = await dbWithTenant()
@@ -31,6 +32,7 @@ export async function deleteDiscount(discountId: string) {
     }
 
     await updateBookingPaymentStatus(deletedDiscount.bookingId)
+    revalidatePath(`/bookings/${deletedDiscount.bookingId}`)
 
     return {
       success: true,

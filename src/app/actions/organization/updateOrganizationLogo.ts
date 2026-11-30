@@ -12,6 +12,10 @@ export async function updateOrganizationLogo(file: File) {
     return { error: 'Usuário sem organização.' }
   }
 
+  if (sessionUser.role !== 'ADMIN' && sessionUser.role !== 'OWNER') {
+    return { error: 'Usuário sem permissão!' }
+  }
+
   try {
     if (file.type !== 'image/png' && file.type !== 'image/jpeg')
       return { error: 'Formato inválido (apenas PNG ou JPEG).' }
@@ -54,7 +58,7 @@ export async function updateOrganizationLogo(file: File) {
       data: { logoUrl: publicUrl },
     })
 
-    revalidatePath('/settings') // ou a rota que exibe o logo
+    revalidatePath('/', 'layout') // o logo aparece no sidebar de todas as páginas
     return { success: true, url: publicUrl }
   } catch (err) {
     console.error('Erro ao atualizar logo da organização:', err)

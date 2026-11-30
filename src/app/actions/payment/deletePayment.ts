@@ -4,6 +4,7 @@ import { getBookingById } from '../booking/actions'
 import { updateBookingPaymentStatus } from '../booking/updateBookingPaymentStatus'
 import { updateBookingStatusIfNeeded } from '../booking/updateBookingStatusIfNeeded'
 import dbWithTenant from '../utils/dbWithTenant'
+import { revalidatePath } from 'next/cache'
 
 export async function deletePayment(paymentId: string) {
   const { db: dbData, error } = await dbWithTenant()
@@ -39,6 +40,8 @@ export async function deletePayment(paymentId: string) {
         await updateBookingStatusIfNeeded(res.data)
       }
     })
+
+    revalidatePath(`/bookings/${deletedPayment.bookingId}`)
 
     return {
       success: true,

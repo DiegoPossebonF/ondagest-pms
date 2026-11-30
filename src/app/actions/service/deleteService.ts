@@ -1,4 +1,6 @@
 'use server'
+import { revalidatePath } from 'next/cache'
+import { updateBookingPaymentStatus } from '../booking/updateBookingPaymentStatus'
 import dbWithTenant from '../utils/dbWithTenant'
 
 export async function deleteService(serviceId: string) {
@@ -21,16 +23,19 @@ export async function deleteService(serviceId: string) {
       },
     })
 
-    if (!deleteService) {
+    if (!deletedService) {
       return {
         success: false,
         msg: 'Erro ao deletar serviço - DB',
       }
     }
 
+    await updateBookingPaymentStatus(deletedService.bookingId)
+    revalidatePath(`/bookings/${deletedService.bookingId}`)
+
     return {
       success: true,
-      payment: deleteService,
+      payment: deletedService,
       msg: 'Serviço removido com sucesso',
     }
   } catch (err) {

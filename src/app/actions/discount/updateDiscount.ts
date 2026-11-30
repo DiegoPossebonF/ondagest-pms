@@ -21,10 +21,12 @@ export async function updateDiscount(discountId: string, data: DiscountSchema) {
     }
   }
 
-  const { reason, amount, bookingId } = parsed.data
+  const { reason, amount } = parsed.data
 
   try {
-    await db.discount.update({
+    // O vínculo real da reserva vem do registro atualizado (fonte de verdade),
+    // não do `bookingId` enviado pelo cliente.
+    const updatedDiscount = await db.discount.update({
       where: { id: discountId },
       data: {
         reason,
@@ -32,9 +34,9 @@ export async function updateDiscount(discountId: string, data: DiscountSchema) {
       },
     })
 
-    await updateBookingPaymentStatus(Number(bookingId))
+    await updateBookingPaymentStatus(updatedDiscount.bookingId)
 
-    revalidatePath(`/bookings/${bookingId}`)
+    revalidatePath(`/bookings/${updatedDiscount.bookingId}`)
     return {
       success: 'Desconto atualizado com sucesso!',
     }
