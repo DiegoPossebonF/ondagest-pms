@@ -7,6 +7,35 @@ e este projeto adota [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [Unreleased]
+
+### Segurança
+- Removidos endpoints públicos vulneráveis `verify-user` e `verify-credentials`.
+- Role check (`ADMIN`/`OWNER`) nas server actions de usuário e no upload de logo.
+- Bloqueio de account takeover no linking OAuth; `emailVerified` para usuários Google.
+- Vouchers/recibos públicos por capability URL (UUID), sem sessão.
+- Rate limiting (Upstash) por IP em login/signup/forgot/reset-password.
+- Security headers (nosniff, X-Frame-Options, Referrer-Policy, HSTS).
+- **CSP com nonce** por requisição (`strict-dynamic`).
+- Re-sincronização do role no JWT a cada ~5 min.
+
+### Multi-tenancy
+- Validação de FKs cross-tenant (`guestId`/`unitId`/`rateId`/`bookingId`/`typeId`).
+- `dbWithTenant` endurecido (DMMF, bloqueio de writes aninhados, org forçada).
+- Acesso cross-tenant tratado como 404 customizado (antes 500 genérico).
+- `bookingId` derivado do registro nas mutações de service/discount/payment.
+
+### Corrigido
+- `updatePayment` revalidava `/bookings/:paymentId` (UUID) em vez da reserva.
+- `deleteService` não recalculava o status de pagamento.
+- Edição de tarifa abria com o tipo de acomodação vazio.
+
+### Infra
+- Next 15.5.29, Prisma 6.19.2 fixo.
+- Upstash configurado também em Production; rate limit isolado por ambiente.
+
+---
+
 ## [0.2.0] - 2025-08-19
 ### Adicionado
 - Suporte a **multi-tenancy** (cada usuário pertence a uma organização).
