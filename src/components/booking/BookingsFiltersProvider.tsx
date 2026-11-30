@@ -10,6 +10,7 @@ import {
   createContext,
   useContext,
   useEffect,
+  useRef,
   useState,
   useTransition,
 } from 'react'
@@ -66,19 +67,32 @@ type BookingFilters = {
   }) => JSX.Element
 }
 
+// Dados iniciais fornecidos via SSR (layout de /bookings) para evitar o
+// round trip + cold start da server action no primeiro carregamento.
+export type BookingsInitialData = {
+  bookings: BookingAllIncludes[]
+  totalPages: number
+} | null
+
 const BookingFiltersContext = createContext<BookingFilters | undefined>(
   undefined
 )
 
 export function BookingsFiltersProvider({
   children,
-}: { children: React.ReactNode }) {
+  initialData = null,
+}: {
+  children: React.ReactNode
+  initialData?: BookingsInitialData
+}) {
   const isMobile = useIsMobile()
   const [isPending, startTransition] = useTransition()
-  const [bookings, setBookings] = useState<BookingAllIncludes[]>([])
+  const [bookings, setBookings] = useState<BookingAllIncludes[]>(
+    initialData?.bookings ?? []
+  )
   const [sortDirection, setSortDirection] = useState<SortDirection>('asc')
   const [activeFilters, setActiveFilters] = useState(false)
-  const [totalPages, setTotalPages] = useState(1)
+  const [totalPages, setTotalPages] = useState(initialData?.totalPages ?? 1)
   const [page, setPage] = useState(1)
   const [sortKey, setSortKey] = useState<SortKey>('startDate')
   const [error, setError] = useState<string | null>(null)
@@ -125,8 +139,16 @@ export function BookingsFiltersProvider({
     }
   }
 
+  // Quando os dados iniciais já vieram via SSR (initialData), pula o primeiro
+  // fetch no mount para não disparar um round trip redundante.
+  const skipInitialFetch = useRef(!!initialData)
+
   // biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
   useEffect(() => {
+    if (skipInitialFetch.current) {
+      skipInitialFetch.current = false
+      return
+    }
     fetchData()
   }, [page, sortKey, sortDirection, filters, perPage])
 
