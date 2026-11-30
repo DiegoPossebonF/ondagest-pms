@@ -154,7 +154,7 @@ export async function updateBooking(id: number, data: BookingSchema) {
       }
     }
 
-    const updatedFinal = await updateBookingStatusIfNeeded(updatedBooking)
+    const updatedFinal = await updateBookingStatusIfNeeded(updatedBooking, db)
 
     revalidatePath(`/bookings/${id}`)
     return {

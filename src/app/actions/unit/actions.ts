@@ -6,7 +6,7 @@ import {
 } from '@/lib/db/scopes'
 
 import dayjs from '@/lib/dayjs'
-import { updateBookingStatusIfNeeded } from '../booking/updateBookingStatusIfNeeded'
+import { applyBookingStatusUpdates } from '../booking/updateBookingStatusIfNeeded'
 import dbWithTenant from '../utils/dbWithTenant'
 
 export async function getUnits() {
@@ -189,17 +189,14 @@ export async function getUnitsWithUpdatedBookings() {
       orderBy: { name: 'asc' },
     })
 
-    const updatedUnits = await Promise.all(
-      units.map(async unit => {
-        const updatedBookings = await Promise.all(
-          unit.bookings.map(async booking => {
-            return await updateBookingStatusIfNeeded(booking)
-          })
-        )
+    const allBookings = units.flatMap(unit => unit.bookings)
+    const updatedBookings = await applyBookingStatusUpdates(db, allBookings)
+    const bookingsById = new Map(updatedBookings.map(b => [b.id, b]))
 
-        return { ...unit, bookings: updatedBookings }
-      })
-    )
+    const updatedUnits = units.map(unit => ({
+      ...unit,
+      bookings: unit.bookings.map(b => bookingsById.get(b.id) ?? b),
+    }))
 
     return {
       data: updatedUnits,
@@ -268,14 +265,14 @@ export async function getUnitsUpdatedBookingsByDate(currentDate: Date) {
       orderBy: { name: 'asc' },
     })
 
-    const updatedUnits = await Promise.all(
-      units.map(async unit => {
-        const updatedBookings = await Promise.all(
-          unit.bookings.map(booking => updateBookingStatusIfNeeded(booking))
-        )
-        return { ...unit, bookings: updatedBookings }
-      })
-    )
+    const allBookings = units.flatMap(unit => unit.bookings)
+    const updatedBookings = await applyBookingStatusUpdates(db, allBookings)
+    const bookingsById = new Map(updatedBookings.map(b => [b.id, b]))
+
+    const updatedUnits = units.map(unit => ({
+      ...unit,
+      bookings: unit.bookings.map(b => bookingsById.get(b.id) ?? b),
+    }))
 
     return {
       data: updatedUnits,

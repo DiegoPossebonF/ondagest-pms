@@ -5,7 +5,7 @@ import { activeBookingStatuses } from '@/lib/db/scopes'
 import type { BookingAllIncludes } from '@/types/booking'
 import type { BookingStatus, PaymentStatus, Prisma } from '@prisma/client'
 import dbWithTenant from '../utils/dbWithTenant'
-import { updateBookingStatusIfNeeded } from './updateBookingStatusIfNeeded'
+import { applyBookingStatusUpdates } from './updateBookingStatusIfNeeded'
 
 interface GetBookingsParams {
   page?: number
@@ -157,9 +157,7 @@ export async function getBookingsPerPeriod(period: { from: Date; to: Date }) {
       },
     })
 
-    const updatedBookings = await Promise.all(
-      bookings.map(booking => updateBookingStatusIfNeeded(booking))
-    )
+    const updatedBookings = await applyBookingStatusUpdates(db, bookings)
 
     return { data: updatedBookings }
   } catch (error) {

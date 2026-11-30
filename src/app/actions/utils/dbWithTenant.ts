@@ -57,15 +57,11 @@ function assertNoNestedWrites(value: unknown, path = 'data'): void {
   }
 }
 
-export default async function dbWithTenant() {
-  const session = await auth()
-  if (!session?.user) return { db: null, error: 'Sessão inválida!' }
-  if (!session.user.organizationId)
-    return { db: null, error: 'Usuário sem organização!' }
-
-  const organizationId = session.user.organizationId
-
-  // Helpers → só aplicados em models com organizationId (validado antes)
+// Monta um client Prisma estendido com escopo fixo numa organização.
+// O escopo é imutável (closures), então o client pode ser cacheado por
+// organização — evita recriar o proxy `$extends` a cada server action
+// (antes era recriado em toda chamada, inclusive dentro de loops).
+function buildTenantClient(organizationId: string) {
   const withOrgInWhere = (args: QueryArgs) => ({
     ...args,
     where: {
@@ -94,7 +90,7 @@ export default async function dbWithTenant() {
     },
   })
 
-  const dbWithTenant = db.$extends({
+  return db.$extends({
     query: {
       $allModels: {
         $allOperations({ model, operation, args, query }) {
@@ -172,6 +168,28 @@ export default async function dbWithTenant() {
       },
     },
   })
+}
 
-  return { db: dbWithTenant, error: null }
+// Cache por organização. O número de organizações é limitado (PMS multi-tenant)
+// e cada client estendido é um proxy leve — não abre conexão própria.
+const tenantClientCache = new Map<
+  string,
+  ReturnType<typeof buildTenantClient>
+>()
+
+export default async function dbWithTenant() {
+  const session = await auth()
+  if (!session?.user) return { db: null, organizationId: null, error: 'Sessão inválida!' }
+  if (!session.user.organizationId)
+    return { db: null, organizationId: null, error: 'Usuário sem organização!' }
+
+  const organizationId = session.user.organizationId
+
+  let client = tenantClientCache.get(organizationId)
+  if (!client) {
+    client = buildTenantClient(organizationId)
+    tenantClientCache.set(organizationId, client)
+  }
+
+  return { db: client, organizationId, error: null }
 }

@@ -1,5 +1,4 @@
 'use server'
-import { auth } from '@/lib/auth'
 import globalDb from '@/lib/db'
 import { activeBookingStatuses } from '@/lib/db/scopes'
 import { type BookingSchema, bookingSchema } from '@/schemas/booking-schema'
@@ -8,14 +7,12 @@ import { revalidatePath } from 'next/cache'
 import dbWithTenant from '../utils/dbWithTenant'
 
 export async function createBooking(data: BookingSchema) {
-  const { db: dbData, error } = await dbWithTenant()
+  const { db: dbData, organizationId, error } = await dbWithTenant()
   if (error) throw new Error(error)
   if (!dbData) throw new Error('Banco de dados não disponível')
 
   const db = dbData
 
-  const session = await auth()
-  const organizationId = session?.user?.organizationId
   if (!organizationId) {
     return { error: 'Usuário sem organização.' }
   }

@@ -37,7 +37,7 @@ export async function deletePayment(paymentId: string) {
 
     await getBookingById(deletedPayment.bookingId).then(async res => {
       if (res.data) {
-        await updateBookingStatusIfNeeded(res.data)
+        await updateBookingStatusIfNeeded(res.data, db)
       }
     })
 
