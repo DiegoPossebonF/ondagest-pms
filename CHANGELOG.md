@@ -9,9 +9,21 @@ e este projeto adota [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-11-30
+
 ### Adicionado
 - Número de reserva sequencial por organização (`Booking.number` + contador
   `Organization.bookingSequence`), exibido em listas, detalhe, voucher e recibo.
+
+### Performance
+- Cliente Prisma memoizado por organização (fim do `$extends` por chamada).
+- Fim do N+1: status de reserva aplicado em lote (`updateMany` por status).
+- Índices em `organizationId` (leading) e FKs; `Payment.paidAt` para relatórios.
+- Região das funções Vercel movida para `gru1` (São Paulo), co-localizada com o
+  Supabase `sa-east-1`.
+- Busca inicial da lista de reservas via SSR (fim do round trip + cold start no mount).
+- `connection_limit=1` no pooler Supavisor (transaction mode).
+- `getBookings` com `select` enxuto (sem includes desnecessários).
 
 ### Segurança
 - Removidos endpoints públicos vulneráveis `verify-user` e `verify-credentials`.
