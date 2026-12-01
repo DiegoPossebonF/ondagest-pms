@@ -4,6 +4,7 @@
 import { type GuestSchema, guestSchema } from '@/schemas/guest-schema'
 import { revalidatePath } from 'next/cache'
 import dbWithTenant from '../utils/dbWithTenant'
+import { isUniqueConstraintError } from '../utils/unique-constraint'
 
 export async function updateGuest(id: string, data: GuestSchema) {
   const { db: dbData, error } = await dbWithTenant()
@@ -75,6 +76,12 @@ export async function updateGuest(id: string, data: GuestSchema) {
       success: 'Hóspede atualizado com sucesso!',
     }
   } catch (error) {
+    if (isUniqueConstraintError(error, ['email'])) {
+      return { error: 'Email já cadastrado' }
+    }
+    if (isUniqueConstraintError(error, ['cpf'])) {
+      return { error: 'CPF já cadastrado' }
+    }
     console.error('#### Erro ao atualizar hóspede', error)
     return {
       error: 'Erro ao atualizar hóspede',

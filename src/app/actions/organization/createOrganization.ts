@@ -8,6 +8,7 @@ import {
   organizationSchema,
 } from '@/schemas/organization-schema'
 import { revalidatePath } from 'next/cache'
+import { isUniqueConstraintError } from '../utils/unique-constraint'
 
 export async function createOrganization(data: OrganizationSchema) {
   const session = await auth()
@@ -34,12 +35,17 @@ export async function createOrganization(data: OrganizationSchema) {
   }
 
   const organization = parsed.data
+  let cpf = organization.cpf
+  let cnpj = organization.cnpj
 
   // Verifica se é pessoa fisica ou juridica
   if (organization.isLegalEntity) {
     if (!organization.cnpj) {
       return { error: 'CNPJ obrigatório para pessoa jurídica!' }
     }
+
+    cpf = undefined
+
     // Não pode ter organização com o mesmo CNPJ, verificar se existe outra organização com o mesmo CNPJ
     const existingOrganization = await db.organization.findFirst({
       where: { cnpj: organization.cnpj },
@@ -52,6 +58,8 @@ export async function createOrganization(data: OrganizationSchema) {
     if (!organization.cpf) {
       return { error: 'CPF obrigatório para pessoa física!' }
     }
+
+    cnpj = undefined
 
     // Não pode ter organização com o mesmo CPF, verificar se existe outra organização com o mesmo CPF
     const existingOrganization = await db.organization.findFirst({
@@ -67,7 +75,8 @@ export async function createOrganization(data: OrganizationSchema) {
     const organizationCreated = await db.organization.create({
       data: {
         name: organization.name,
-        cnpj: organization.cnpj,
+        cpf: cpf ?? null,
+        cnpj: cnpj ?? null,
         email: organization.email,
         phone: organization.phone,
         address: organization.address,
@@ -92,6 +101,12 @@ export async function createOrganization(data: OrganizationSchema) {
       data: organizationCreated,
     }
   } catch (error) {
+    if (isUniqueConstraintError(error, ['cnpj'])) {
+      return { error: 'Organização com o mesmo CNPJ já cadastrada!' }
+    }
+    if (isUniqueConstraintError(error, ['cpf'])) {
+      return { error: 'Organização com o mesmo CPF já cadastrada!' }
+    }
     console.error('#### Erro ao criar organização', error)
     return {
       error:

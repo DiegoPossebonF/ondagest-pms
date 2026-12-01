@@ -107,9 +107,12 @@ model Organization {
   services  Service[]
   discounts Discount[]
   payments  Payment[]
-  
+
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
+
+  @@unique([cpf])
+  @@unique([cnpj])
 }
 
 model Guest {

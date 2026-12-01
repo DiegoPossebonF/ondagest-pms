@@ -8,6 +8,7 @@ import {
 } from '@/schemas/organization-schema'
 import { revalidatePath } from 'next/cache'
 import { getSessionUser } from '../utils/get-session-user'
+import { isUniqueConstraintError } from '../utils/unique-constraint'
 
 export async function updateOrganization(data: OrganizationSchema) {
   const sessionUser = await getSessionUser()
@@ -71,8 +72,8 @@ export async function updateOrganization(data: OrganizationSchema) {
       where: { id: organizationId },
       data: {
         name: organization.name,
-        cnpj: cnpj ?? '',
-        cpf: cpf ?? '',
+        cnpj: cnpj ?? null,
+        cpf: cpf ?? null,
         website: organization.website,
         email: organization.email,
         facebook: organization.facebook,
@@ -96,6 +97,12 @@ export async function updateOrganization(data: OrganizationSchema) {
       data: organizationCreated,
     }
   } catch (error) {
+    if (isUniqueConstraintError(error, ['cnpj'])) {
+      return { error: 'Organização com o mesmo CNPJ já cadastrada!' }
+    }
+    if (isUniqueConstraintError(error, ['cpf'])) {
+      return { error: 'Organização com o mesmo CPF já cadastrada!' }
+    }
     console.error('#### Erro ao atualizar organização', error)
     return {
       error:
