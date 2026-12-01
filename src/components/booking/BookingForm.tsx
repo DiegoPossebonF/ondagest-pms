@@ -14,7 +14,7 @@ import type { Rate, Unit, UnitType } from '@prisma/client'
 import dayjs from '@/lib/dayjs'
 import type { Dictionary } from 'lodash'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { useEffect, useState, useTransition } from 'react'
+import { useEffect, useRef, useState, useTransition } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import { toast } from 'sonner'
 import AlertErrorGlobal from '../AlertErrorGlobal'
@@ -132,6 +132,29 @@ export default function BookingForm({ bookingData }: BookingFormProps) {
   const watchDaily = form.watch('daily')
   const watchPricingMode = form.watch('pricingMode')
   const watchRateId = form.watch('rateId')
+
+  // Ao mudar o período, reseta a acomodação (e a tarifa, que depende dela) para
+  // gerar uma nova busca de unidades livres no novo período (dev.txt Fase 2).
+  const prevPeriodKey = useRef<string | null>(null)
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: form.setValue é estável (react-hook-form)
+  useEffect(() => {
+    const key =
+      watchPeriod?.from && watchPeriod?.to
+        ? `${dayjs(watchPeriod.from).format('YYYY-MM-DD')}_${dayjs(watchPeriod.to).format('YYYY-MM-DD')}`
+        : null
+
+    if (prevPeriodKey.current !== null && prevPeriodKey.current !== key) {
+      setSelectedUnit(null)
+      form.setValue('unitId', '')
+      setRates(null)
+      setSelectedRate(null)
+      setSelectedRateName(null)
+      form.setValue('rateId', '')
+    }
+
+    prevPeriodKey.current = key
+  }, [watchPeriod])
 
   useEffect(() => {
     if (!selectedUnit) {

@@ -25,7 +25,6 @@ import {
   type SetStateAction,
   useEffect,
   useState,
-  useTransition,
 } from 'react'
 import { LoadingSpinner } from '../LoadingSpinner'
 
@@ -43,27 +42,35 @@ export function GuestCombobox({
   disabled,
 }: GuestComboboxProps) {
   const router = useRouter()
-  const [isPending, startTransition] = useTransition()
+  const [loading, setLoading] = useState(false)
   const [open, setOpen] = useState(false)
   const [searchValue, setSearchValue] = useState('')
   const [guests, setGuests] = useState<Guest[] | null>([])
 
   useEffect(() => {
-    const fetchGuests = async () => {
-      startTransition(async () => {
-        const data = await searchGuestName(searchValue)
-        setGuests(data)
-      })
-    }
-
     if (!searchValue && !selectedGuestName) {
       onChange('')
       setSelectedGuestName(null)
       setGuests([])
+      setLoading(false)
       return
     }
 
-    fetchGuests()
+    if (searchValue.length < 3) {
+      setGuests([])
+      setLoading(false)
+      return
+    }
+
+    setLoading(true)
+    // Debounce para não disparar uma server action a cada tecla digitada.
+    const handler = setTimeout(async () => {
+      const data = await searchGuestName(searchValue)
+      setGuests(data)
+      setLoading(false)
+    }, 300)
+
+    return () => clearTimeout(handler)
   }, [searchValue, onChange, setSelectedGuestName, selectedGuestName])
 
   return (
@@ -100,7 +107,7 @@ export function GuestCombobox({
             <CommandList>
               <CommandEmpty>
                 {searchValue.length > 2 ? (
-                  isPending ? (
+                  loading ? (
                     <LoadingSpinner size="sm" />
                   ) : (
                     <div className="px-4">

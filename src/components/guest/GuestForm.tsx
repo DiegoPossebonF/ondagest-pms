@@ -13,6 +13,7 @@ import { useRouter } from 'next/navigation'
 import { useState, useTransition } from 'react'
 import { useForm } from 'react-hook-form'
 import { toast } from 'sonner'
+import { LoadingSpinner } from '../LoadingSpinner'
 import {
   Form,
   FormDescription,
@@ -248,12 +249,12 @@ export default function GuestForm({ guest }: GuestFormProps) {
                 </div>
               ) : (
                 <Button type="submit" className="w-full" size={'sm'}>
-                  {isPending ? 'Atualizando...' : 'Atualizar'}
+                  {isPending ? <LoadingSpinner size="sm" /> : 'Atualizar'}
                 </Button>
               )
             ) : (
               <Button type="submit" className="w-full" size={'sm'}>
-                {isPending ? 'Criando...' : 'Novo hóspede'}
+                {isPending ? <LoadingSpinner size="sm" /> : 'Novo hóspede'}
               </Button>
             )}
           </form>
