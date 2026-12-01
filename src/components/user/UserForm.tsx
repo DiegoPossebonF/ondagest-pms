@@ -127,7 +127,11 @@ export default function UserForm({
             render={({ field }) => (
               <FormItem className="flex flex-col">
                 <FormLabel>Nome</FormLabel>
-                <Input {...field} placeholder="Digite o nome completo" />
+                <Input
+                  {...field}
+                  placeholder="Digite o nome completo"
+                  className="h-8 rounded-md px-3 text-xs bg-popover"
+                />
                 <FormDescription className="sr-only">
                   Informe o nome completo do usuário
                 </FormDescription>
@@ -146,6 +150,7 @@ export default function UserForm({
                   {...field}
                   type="email"
                   placeholder="email@exemplo.com.br"
+                  className="h-8 rounded-md px-3 text-xs bg-popover"
                   onChange={e => {
                     field.onChange(e.target.value)
                     setServerError(null)
@@ -165,7 +170,12 @@ export default function UserForm({
             render={({ field }) => (
               <FormItem className="flex flex-col">
                 <FormLabel>Senha</FormLabel>
-                <Input type="password" placeholder="******" {...field} />
+                <Input
+                  type="password"
+                  placeholder="******"
+                  {...field}
+                  className="h-8 rounded-md px-3 text-xs bg-popover"
+                />
                 <FormMessage />
                 <FormDescription className="text-xs text-center">
                   {selectedUser &&
@@ -183,7 +193,7 @@ export default function UserForm({
                 <FormLabel>Função</FormLabel>
                 <Select
                   onValueChange={field.onChange}
-                  defaultValue={field.value}
+                  value={field.value}
                 >
                   <FormControl>
                     <SelectTrigger

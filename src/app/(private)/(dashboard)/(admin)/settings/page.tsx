@@ -6,7 +6,7 @@ import { Separator } from '@/components/ui/separator'
 import {
   IconBuilding,
   IconCurrencyReal,
-  IconHome,
+  IconHomePlus,
   IconHomeRibbon,
   IconUsers,
 } from '@tabler/icons-react'
@@ -30,7 +30,7 @@ export default function SettingsClient() {
     {
       title: 'Unidades',
       description: 'Configure suas acomodações',
-      icon: <IconHome size={40} stroke={2} className="text-rose-500" />,
+      icon: <IconHomePlus size={40} stroke={2} className="text-rose-500" />,
       href: '/settings/units',
     },
     {
