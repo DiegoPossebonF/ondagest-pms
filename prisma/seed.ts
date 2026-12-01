@@ -1,22 +1,14 @@
-'use server'
 import db from '@/lib/db'
 import bcrypt from 'bcryptjs'
 
 async function main() {
-  const passwordHash = await bcrypt.hash('admin123', 10)
+  // Senha configurável via env; fallback para a senha de desenvolvimento
+  // documentada no AGENTS.md (nunca usar em produção).
+  const password = process.env.SEED_ADMIN_PASSWORD ?? 'OndagestDev2026!'
+  const passwordHash = await bcrypt.hash(password, 10)
 
-  const admin = await db.user.create({
-    data: {
-      name: 'Admin',
-      email: 'admin@ondagest.com',
-      password: passwordHash,
-      role: 'ADMIN',
-      emailVerified: null,
-      image: '',
-    },
-  })
-
-  await db.organization.create({
+  // Cria a organização e, em seguida, o usuário dono (OWNER) já vinculado.
+  const organization = await db.organization.create({
     data: {
       name: 'Minha Pousada Inicial',
       email: 'contato@pousada.com',
@@ -29,9 +21,20 @@ async function main() {
       cpf: null,
       cnpj: '12.345.678/0001-99',
       logoUrl: '',
-      sharingMessageVoucher: 'Agradecemos sua reserva!',
-      sharingMessageReceipt: 'Obrigado por se hospedar conosco!',
+      sharingMessageVoucher: '📎 Acesse seu voucher aqui: [LINK]',
+      sharingMessageReceipt: '📎 Acesse seu recibo aqui: [LINK]',
       isSetupCompleted: false,
+    },
+  })
+
+  await db.user.create({
+    data: {
+      name: 'Admin',
+      email: 'admin@ondagest.com',
+      password: passwordHash,
+      role: 'OWNER',
+      emailVerified: new Date(),
+      organizationId: organization.id,
     },
   })
 

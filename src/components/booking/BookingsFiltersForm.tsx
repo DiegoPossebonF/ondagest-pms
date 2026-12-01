@@ -9,7 +9,7 @@ import {
   PopoverTrigger,
 } from '@/components/ui/popover'
 import { STATUS_LABELS, STATUS_PAYMENT_LABELS, cn } from '@/lib/utils'
-import type { BookingStatus } from '@/types/types'
+import type { BookingStatus } from '@prisma/client'
 import { format } from 'date-fns'
 import { ptBR } from 'date-fns/locale'
 import { CalendarIcon, Check, ChevronsUpDown } from 'lucide-react'
