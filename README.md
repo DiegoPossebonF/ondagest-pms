@@ -10,7 +10,7 @@
 - 💵 Controle de pagamentos com atualização automática de status
 - 🧾 Lançamento de serviços e descontos
 - 🛏️ Cadastro de unidades e tipos
-- 👤 Autenticação com controle de acesso (Admin / Usuário)
+- 👤 Autenticação com controle de acesso (Owner / Admin / Usuário)
 
 ---
 
@@ -23,7 +23,7 @@
 | 🧠 **Prisma ORM**     | Acesso e modelagem de dados                 |
 | 🧪 **Zod**            | Validação de schemas e formulários         |
 | 🔐 **Auth.js (v5)**   | Autenticação moderna e segura               |
-| 💽 **SQLite** (dev)   | Banco leve e prático para desenvolvimento   |
+| 🐘 **Supabase (PostgreSQL)** | Banco e storage (bucket de mídia)    |
 | 🧾 **Lucide Icons**   | Ícones modernos para interface              |
 | 🎨 **shadcn/ui**      | Componentes UI acessíveis e elegantes       |
 
@@ -33,13 +33,15 @@
 
 ```bash
 # Clone o repositório
-git clone https://github.com/seu-usuario/ondagest-pms.git
+git clone https://github.com/DiegoPossebonF/ondagest-pms.git
 
 # Instale as dependências
 npm install
 
-# Crie e aplique o banco de dados
-npx prisma migrate dev --name init
+# Configure as variáveis de ambiente no .env (DATABASE_URL, AUTH_SECRET, etc.)
+
+# Aplique as migrations existentes no banco (Supabase/PostgreSQL)
+npx prisma migrate deploy
 
 # Rode o projeto em ambiente de desenvolvimento
 npm run dev
