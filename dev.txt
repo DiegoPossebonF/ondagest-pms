@@ -4,9 +4,9 @@ CORREÇÕES A FAZER
 
 TESTAR
 
-- Guest cpf deve ser unique por organization
-- Organization CNPJ/CPF dever ser unique na aplicação geral
-- Corrigir model Rate, pois pode ter mais de Rate com o mesmo nome, mas com quantidade de pessoas diferentes. @@unique([name, organizationId])
+- ~~Guest cpf deve ser unique por organization~~ (schema já tem @@unique([cpf, organizationId]); validado)
+- ~~Organization CNPJ/CPF dever ser unique na aplicação geral~~ (feito — Fase 1: @@unique([cpf]) e @@unique([cnpj]) + migrate)
+- ~~Corrigir model Rate, pois pode ter mais de Rate com o mesmo nome, mas com quantidade de pessoas diferentes. @@unique([name, organizationId])~~ (schema já tem @@unique([name, numberOfPeople, typeId, organizationId]))
 
 - Cadastrar acomodações - alterar icone para HomePlus
 - Cadastrar usuários - remover alteração de função para proprietario
