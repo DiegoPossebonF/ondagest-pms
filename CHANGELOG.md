@@ -9,6 +9,34 @@ e este projeto adota [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-11-30
+
+### Adicionado
+- `Organization.cpf` e `Organization.cnpj` únicos **globalmente** (migration
+  `add_unique_org_documents`), com erro amigável em violação de unicidade.
+
+### Alterado
+- Formulário de reserva: ao mudar o período, a acomodação (e a tarifa) são
+  resetadas para uma nova busca de disponibilidade.
+- Combobox de hóspede: busca com debounce (300ms) e indicador de loading.
+- Ícone `HomePlus` no card "Unidades" das Configurações.
+- Layout do formulário de usuário (inputs compactos e Select de função controlado).
+
+### Corrigido
+- `createOrganization` não persistia o `cpf` de pessoa física no cadastro.
+- `updateOrganization` gravava `''` (string vazia) em vez de `NULL` no campo de
+  documento não utilizado.
+- Criação/edição de organização e hóspede: tratamento de violação de unicidade
+  (`P2002`) com mensagem amigável (proteção contra corrida).
+
+### Removido
+- Arquivos legados/órfãos: `src/types/types.ts`, `src/lib/schemas.ts` e
+  `src/middleware copy.ts`.
+
+### Infra
+- `prisma/seed.ts` corrigido (usuário `OWNER` vinculado à organização, senha via
+  `SEED_ADMIN_PASSWORD`, sem `'use server'` indevido).
+
 ## [0.3.1] - 2026-11-30
 
 ### Corrigido
