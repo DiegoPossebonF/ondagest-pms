@@ -9,6 +9,14 @@ e este projeto adota [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-11-30
+
+### Corrigido
+- Falso positivo na verificação de disponibilidade ao atualizar reserva: as
+  datas de overlap agora são normalizadas em `America/Sao_Paulo` (antes
+  dependiam do fuso do servidor), permitindo check-in no mesmo dia do
+  check-out de outra reserva.
+
 ## [0.3.0] - 2026-11-30
 
 ### Adicionado
