@@ -8,9 +8,9 @@ TESTAR
 - ~~Organization CNPJ/CPF dever ser unique na aplicação geral~~ (feito — Fase 1: @@unique([cpf]) e @@unique([cnpj]) + migrate)
 - ~~Corrigir model Rate, pois pode ter mais de Rate com o mesmo nome, mas com quantidade de pessoas diferentes. @@unique([name, organizationId])~~ (schema já tem @@unique([name, numberOfPeople, typeId, organizationId]))
 
-- Cadastrar acomodações - alterar icone para HomePlus
-- Cadastrar usuários - remover alteração de função para proprietario
-- Cadastrar usuários - Não possibilitar criação de usuário proprietario
+- ~~Cadastrar acomodações - alterar icone para HomePlus~~ (Fase 3: ícone HomePlus no card "Unidades" das Configurações; botão "Nova acomodação" já usava)
+- ~~Cadastrar usuários - remover alteração de função para proprietario~~ (server actions já bloqueiam)
+- ~~Cadastrar usuários - Não possibilitar criação de usuário proprietario~~ (server actions já bloqueiam)
 
 - ~~Erro ao criar reserva com data inicial na mesma data da saida de outra reserva~~
     ~~(era timezone/fuso no overlap — corrigido no 0.3.1)~~
@@ -18,5 +18,5 @@ TESTAR
 - ~~Melhorar carregamento Combox Guest ao criar reserva~~ (Fase 2: debounce + loading)
 - ~~Corrigir erro no form booking, quando mudar a data e tiver uma unit selecionada, deve deixar null para gerar nova busca de units livres~~ (Fase 2: reseta unitId ao mudar período)
 - ~~Inserir LoadingSpinner ao clicar nos botões~~ (Fase 2: adicionado no GuestForm; demais já tinham)
-- Atualizar status da reserva sempre que entrar na pagina /map
-- Melhorar layout pagina criar usuários
+- ~~Atualizar status da reserva sempre que entrar na pagina /map~~ (já feito: `getBookingsPerPeriod` aplica `applyBookingStatusUpdates`)
+- ~~Melhorar layout pagina criar usuários~~ (Fase 3: inputs compactos + Select de função controlado no UserForm)
